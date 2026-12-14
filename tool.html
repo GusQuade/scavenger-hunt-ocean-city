@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Boba Quest clue builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .card.wide{ max-width:760px; }
+  .card.wide h2{ font-family:'Baloo 2', system-ui, sans-serif; color:var(--milk-tea); margin:0 0 6px; }
+  .card.wide p{ line-height:1.55; margin:0 0 14px; }
+  .card.wide code{ background:var(--cream-deep); padding:1px 6px; border-radius:6px; }
+  textarea{
+    width:100%;
+    min-height:300px;
+    border:2px solid #EADFCF;
+    border-radius:14px;
+    padding:12px 14px;
+    font-family:ui-monospace, Menlo, Consolas, monospace;
+    font-size:0.85rem;
+    line-height:1.45;
+    color:var(--ink);
+    background:var(--cream);
+    resize:vertical;
+  }
+  textarea:focus{ border-color:var(--taro); outline:none; }
+  #out{ min-height:180px; }
+  .row{ display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 18px; }
+  .row button{ padding:11px 20px; border-radius:14px; font-size:1rem; }
+  .btn-alt{ background:var(--taro-deep); color:#fff; box-shadow:0 4px 0 #7C5FA6; }
+  .btn-alt:disabled{ opacity:0.5; cursor:default; }
+  .feedback{ text-align:left; margin:0 0 12px; }
+  .feedback.ok{ color:#6F8B4C; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card wide">
+    <h2>Clue builder</h2>
+    <p>Write your clues in plain text below, press <b>Build</b>, then replace the contents of <code>clues.js</code> with the result.
+       Everything runs in your browser. Nothing is uploaded. Keep this plain-text version to yourself:
+       only the scrambled <code>clues.js</code> goes in the public repo.</p>
+
+    <textarea id="src" spellcheck="false" aria-label="Clue source">{
+  "stops": [
+    {
+      "clue": "I'm sweet and cold, and I carry little pearls at the bottom. What am I?",
+      "hint": "You sip me through a fat straw.",
+      "answers": ["boba", "bubble tea"],
+      "mapsUrl": "https://www.google.com/maps",
+      "mascot": "cup"
+    },
+    {
+      "clue": "A green powder whisked into a latte. I'm bright, grassy, and very photogenic.",
+      "hint": "Rhymes with 'gotcha'.",
+      "answers": ["matcha"],
+      "mapsUrl": "https://www.google.com/maps",
+      "mascot": "matcha"
+    },
+    {
+      "clue": "I'm a purple root that turns desserts lilac.",
+      "hint": "",
+      "answers": ["taro"],
+      "mapsUrl": "https://www.google.com/maps",
+      "mascot": "taro"
+    },
+    {
+      "clue": "Pink and heart-shaped, with seeds on the outside.",
+      "hint": "Often dipped in chocolate.",
+      "answers": ["strawberry"],
+      "mapsUrl": "https://www.google.com/maps",
+      "mascot": "strawberry"
+    }
+  ],
+  "finish": {
+    "title": "You did it!",
+    "text": "That's the whole hunt. Thank you for playing along. Now go enjoy the last surprise."
+  }
+}</textarea>
+
+    <div class="row">
+      <button class="btn-solve" id="build" type="button">Build clues.js</button>
+    </div>
+    <p class="feedback" id="msg" aria-live="polite"></p>
+
+    <textarea id="out" readonly spellcheck="false" aria-label="Generated clues.js"></textarea>
+    <div class="row">
+      <button class="btn-alt" id="copy" type="button" disabled>Copy</button>
+      <button class="btn-alt" id="download" type="button" disabled>Download clues.js</button>
+    </div>
+
+    <p><b>Notes.</b> <code>mapsUrl</code> is where the Maps button goes after that clue is solved (the location of the <i>next</i> stop; on the last stop it's the final destination).
+       <code>mascot</code> can be <code>cup</code>, <code>matcha</code>, <code>taro</code>, <code>strawberry</code>, <code>milktea</code> or <code>fruit</code>.
+       List every spelling you want to accept in <code>answers</code>. Capitals, spaces, accents and punctuation are ignored automatically.</p>
+  </main>
+</div>
+
+<script src="huntcrypto.js"></script>
+<script>
+(function () {
+  var SAVE_KEY = "bobaQuestToolSource";
+  var src = document.getElementById("src");
+  var out = document.getElementById("out");
+  var msg = document.getElementById("msg");
+  var copyBtn = document.getElementById("copy");
+  var dlBtn = document.getElementById("download");
+
+  // keep your work between visits (stays in this browser only)
+  try {
+    var saved = localStorage.getItem(SAVE_KEY);
+    if (saved) src.value = saved;
+  } catch (e) {}
+  src.addEventListener("input", function () {
+    try { localStorage.setItem(SAVE_KEY, src.value); } catch (e) {}
+  });
+
+  document.getElementById("build").addEventListener("click", async function () {
+    msg.className = "feedback";
+    msg.textContent = "Building...";
+    try {
+      var data = JSON.parse(src.value);
+      var hunt = await HuntCrypto.buildHunt(data);
+      out.value = "/* Generated by tool.html. Safe to commit: answers and later clues are encrypted. */\n" +
+                  "window.HUNT = " + JSON.stringify(hunt, null, 1) + ";\n";
+      msg.className = "feedback ok";
+      msg.textContent = "Done: " + data.stops.length + " stops encrypted. Copy this into clues.js.";
+      copyBtn.disabled = false;
+      dlBtn.disabled = false;
+    } catch (e) {
+      msg.className = "feedback wrong";
+      msg.textContent = e instanceof SyntaxError
+        ? "The text isn't valid JSON: " + e.message
+        : e.message;
+      copyBtn.disabled = true;
+      dlBtn.disabled = true;
+    }
+  });
+
+  copyBtn.addEventListener("click", async function () {
+    try {
+      await navigator.clipboard.writeText(out.value);
+      msg.className = "feedback ok";
+      msg.textContent = "Copied.";
+    } catch (e) {
+      out.select();
+      msg.className = "feedback";
+      msg.textContent = "Select all and copy manually.";
+    }
+  });
+
+  dlBtn.addEventListener("click", function () {
+    var blob = new Blob([out.value], { type: "text/javascript" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "clues.js";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+})();
+</script>
+</body>
+</html>

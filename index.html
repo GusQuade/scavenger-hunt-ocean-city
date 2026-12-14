@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Boba Quest</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A7%8B%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="pearl-field" id="pearlField" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div class="title-row">
+      <span aria-hidden="true" style="font-size:1.6rem;">🧋</span>
+      <h1>Boba Quest</h1>
+      <span aria-hidden="true" style="font-size:1.6rem;">🍓</span>
+    </div>
+    <p class="subtitle">a little scavenger hunt, made with love</p>
+    <div class="straw-progress" id="strawProgress" role="img"></div>
+  </header>
+
+  <main class="card" id="card">
+    <noscript>This hunt needs JavaScript turned on to work.</noscript>
+  </main>
+
+  <footer>
+    made with 🧋 for our date
+    <br>
+    <button class="reset-link" id="resetBtn" type="button">restart the hunt</button>
+  </footer>
+</div>
+
+<script src="clues.js"></script>
+<script src="huntcrypto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
