@@ -5,8 +5,15 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "bobaQuest:progress";
-  var MASCOTS = ["cup", "matcha", "taro", "strawberry", "milktea", "fruit"];
+  /* Per-site settings live in theme.js. These are used if it is missing. */
+  var THEME = Object.assign({
+    storageKey: "bobaQuest:progress",
+    defaultMascot: "cup",
+    successMsg: "Sweet! You solved it 🎉",
+    finishEmojis: "🎉🧋🎉",
+    particles: { shape: "pearl", colors: ["#C08552", "#B79FD1", "#F0879A", "#93AD6F"] }
+  }, window.THEME || {});
+  var STORAGE_KEY = THEME.storageKey;
 
   var card = document.getElementById("card");
   var progressEl = document.getElementById("strawProgress");
@@ -82,26 +89,9 @@
     return el;
   }
 
-  var FACE =
-    '<div class="face">' +
-      '<div class="eyes"><div class="eye"></div><div class="eye"></div></div>' +
-      '<div class="blushes"><div class="blush"></div><div class="blush"></div></div>' +
-      '<div class="mouth"></div>' +
-    '</div>';
-
   function mascot(kind, celebrate) {
-    var k = MASCOTS.indexOf(kind) === -1 ? "cup" : kind;
-    var inner;
-    if (k === "fruit") {
-      inner = '<div class="mascot mascot--fruit">' +
-        '<div class="leaf"></div><div class="fruit-body"></div>' + FACE + '</div>';
-    } else {
-      inner = '<div class="mascot mascot--cup mascot--' + k + '">' +
-        '<div class="straw"></div><div class="cup-lid"></div><div class="cup-body"></div>' +
-        '<div class="pearls"><span></span><span></span><span></span></div>' + FACE + '</div>';
-    }
     var stage = h("div", { class: "mascot-stage" });
-    stage.innerHTML = inner; // static markup, no user content
+    stage.innerHTML = Mascots.html(kind, THEME.defaultMascot); // static markup, no user content
     if (celebrate) stage.firstChild.classList.add("celebrate");
     return stage;
   }
@@ -249,7 +239,7 @@
       h("p", { class: "clue-label", text: "Stop " + (stage + 1) + " of " + TOTAL }),
       mascot(clueFor(stage).mascot, celebrate),
       h("div", { class: "reveal-block" },
-        h("p", { class: "success-msg", text: "Sweet! You solved it 🎉" }),
+        h("p", { class: "success-msg", text: THEME.successMsg }),
         maps,
         arrived
       )
@@ -259,23 +249,33 @@
   function renderFinish() {
     var finish = payloads[TOTAL - 1].finish;
     card.append(
-      h("div", { class: "complete-emojis", text: "🎉🧋🎉" }),
+      h("div", { class: "complete-emojis", text: THEME.finishEmojis }),
       h("h2", { class: "complete-title", text: finish.title }),
       h("p", { class: "complete-text", text: finish.text })
     );
   }
 
-  /* ---------- background pearls & reset ---------- */
+  /* ---------- background particles & reset ---------- */
 
+  /* Floating shapes behind the page: "pearl" (boba), "sprinkle" or "bean". */
   function spawnPearls() {
     var field = document.getElementById("pearlField");
-    var colors = ["#C08552", "#B79FD1", "#F0879A", "#93AD6F"];
-    for (var i = 0; i < 14; i++) {
+    var shape = THEME.particles.shape;
+    var colors = THEME.particles.colors;
+    for (var i = 0; i < 16; i++) {
       var s = document.createElement("span");
       var size = 8 + Math.random() * 14;
+      var w = size, ht = size;
+      if (shape === "sprinkle") { w = 6; ht = 14 + Math.random() * 8; }
+      if (shape === "bean") { ht = size * 1.35; }
+      if (shape !== "pearl") {
+        s.className = shape;
+        s.style.setProperty("--spin", (Math.random() * 360 - 180).toFixed(0) + "deg");
+        s.style.rotate = (Math.random() * 180).toFixed(0) + "deg";
+      }
       s.style.left = Math.random() * 100 + "vw";
-      s.style.width = size + "px";
-      s.style.height = size + "px";
+      s.style.width = w + "px";
+      s.style.height = ht + "px";
       s.style.background = colors[i % colors.length];
       s.style.animationDuration = 14 + Math.random() * 12 + "s";
       s.style.animationDelay = Math.random() * -20 + "s";

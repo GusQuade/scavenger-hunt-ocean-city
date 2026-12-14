@@ -1,6 +1,6 @@
-# Boba Quest
+# Coffee Crawl
 
-A cute scavenger hunt for a date. Solve a clue, tap to open Google Maps, arrive, get the next clue.
+A cozy coffee-crawl scavenger hunt through Ocean City, MD for Carrianne & Kevin. Built from the Boba Quest hunt. Solve a clue, tap to open Google Maps, arrive, get the next clue.
 Progress is saved in the browser, so closing the page and reopening it picks up where you left off.
 
 Plain HTML, CSS and JavaScript. No build step, no dependencies.
@@ -10,7 +10,10 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies.
 | File | What it does |
 | --- | --- |
 | `index.html` | The page |
-| `style.css` | Look and feel, mascots |
+| `theme.css` | This site's colors |
+| `theme.js` | This site's name, default mascot, messages and background shapes |
+| `style.css` | Shared look and feel, mascot shapes |
+| `mascots.js` | The mascot characters |
 | `app.js` | Game logic and progress saving |
 | `huntcrypto.js` | Encrypts and decrypts clues |
 | `clues.js` | The encrypted clues (generated, safe to be public) |
@@ -48,7 +51,9 @@ your own browser, so you can come back and edit it later.
 
 - `mapsUrl` is revealed when this clue is solved, and points to the **next** place. On the last stop it is the final destination.
 - In the Google Maps app use **Share, Copy link**. On a phone with Maps installed, the link opens in the app.
-- Mascots: `cup`, `matcha`, `taro`, `strawberry`, `milktea`, `fruit`.
+- Mascots: `cup`, `matcha`, `taro`, `strawberry`, `milktea`, `fruit`, `donut`, `cupcake`, `icecream`, `cookie`, `macaron`,
+  `latte`, `espresso`, `iced`, `croissant`, `bean`, `crab`. The clue builder shows a picture of each one.
+  Leave `mascot` out to use the site's default.
 - Answers ignore capitals, spaces, accents and punctuation, so `Bubble Tea` matches `bubbletea`.
 
 ## Why the clues are encrypted
@@ -64,4 +69,5 @@ Specific answers (a place name, an inside joke) are much stronger than one commo
 
 Progress lives in the browser's `localStorage` on that device. It survives closing the tab and restarting
 the phone, but not clearing site data, switching browsers, or private/incognito tabs.
+Each site uses its own storage key (set in `theme.js`), so hunts hosted under the same GitHub account don't mix.
 The small "restart the hunt" link at the bottom clears it (it asks first).

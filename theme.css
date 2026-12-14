@@ -1,0 +1,21 @@
+/* theme.css — Coffee Crawl colors: latte, caramel and Ocean City sea-glass teal. */
+:root{
+  --bg:             #FBF6EF;
+  --bg-deep:        #F1E4D3;
+  --bg-glow:        #DCEFF2;
+  --ink:            #3E2A20;
+  --ink-soft:       #7A6152;
+  --title:          #8B5A3C;
+  --primary:        #2C8396;
+  --primary-shadow: #1F6676;
+  --accent:         #D9894A;
+  --accent-shadow:  #B56C33;
+  --focus:          #8CCBD6;
+  --done:           #6BB5C2;
+  --dot:            #EADCCB;
+  --line:           #EADFCF;
+  --line-strong:    #D8C9B4;
+  --success:        #2C8396;
+  --shadow:         rgba(62,42,32,0.16);
+  --particle-opacity: 0.16;
+}

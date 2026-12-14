@@ -8,7 +8,12 @@
 
 const HuntCrypto = (() => {
   const ITERATIONS = 120000;
-  const MASCOTS = ["cup", "matcha", "taro", "strawberry", "milktea", "fruit"];
+  /* Must match the names in mascots.js. */
+  const MASCOTS = [
+    "cup", "matcha", "taro", "strawberry", "milktea", "fruit",
+    "donut", "cupcake", "icecream", "cookie", "macaron",
+    "latte", "espresso", "iced", "croissant", "bean", "crab"
+  ];
   const webcrypto = globalThis.crypto || require("node:crypto").webcrypto;
   const subtle = webcrypto.subtle;
   const enc = new TextEncoder();
@@ -90,7 +95,7 @@ const HuntCrypto = (() => {
     return {
       clue: stop.clue,
       hint: stop.hint || "",
-      mascot: MASCOTS.includes(stop.mascot) ? stop.mascot : "cup"
+      mascot: MASCOTS.includes(stop.mascot) ? stop.mascot : "" // empty: the site's default mascot
     };
   }
 
@@ -136,7 +141,7 @@ const HuntCrypto = (() => {
     return { first: clueOf(src.stops[0]), stops };
   }
 
-  return { normalize, encrypt, decrypt, tryDecrypt, buildHunt };
+  return { normalize, encrypt, decrypt, tryDecrypt, buildHunt, MASCOTS };
 })();
 
 if (typeof module !== "undefined") module.exports = HuntCrypto;

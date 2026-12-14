@@ -4,35 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Boba Quest clue builder</title>
+<title>Clue builder</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
 <style>
   .card.wide{ max-width:760px; }
-  .card.wide h2{ font-family:'Baloo 2', system-ui, sans-serif; color:var(--milk-tea); margin:0 0 6px; }
+  .card.wide h2{ font-family:'Baloo 2', system-ui, sans-serif; color:var(--title); margin:0 0 6px; }
   .card.wide p{ line-height:1.55; margin:0 0 14px; }
-  .card.wide code{ background:var(--cream-deep); padding:1px 6px; border-radius:6px; }
+  .card.wide code{ background:var(--bg-deep); padding:1px 6px; border-radius:6px; }
   textarea{
     width:100%;
     min-height:300px;
-    border:2px solid #EADFCF;
+    border:2px solid var(--line);
     border-radius:14px;
     padding:12px 14px;
     font-family:ui-monospace, Menlo, Consolas, monospace;
     font-size:0.85rem;
     line-height:1.45;
     color:var(--ink);
-    background:var(--cream);
+    background:var(--bg);
     resize:vertical;
   }
-  textarea:focus{ border-color:var(--taro); outline:none; }
+  textarea:focus{ border-color:var(--focus); outline:none; }
   #out{ min-height:180px; }
   .row{ display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 18px; }
   .row button{ padding:11px 20px; border-radius:14px; font-size:1rem; }
-  .btn-alt{ background:var(--taro-deep); color:#fff; box-shadow:0 4px 0 #7C5FA6; }
+  .btn-alt{ background:var(--primary); color:#fff; box-shadow:0 4px 0 var(--primary-shadow); }
   .btn-alt:disabled{ opacity:0.5; cursor:default; }
   .feedback{ text-align:left; margin:0 0 12px; }
-  .feedback.ok{ color:#6F8B4C; }
+  .feedback.ok{ color:var(--success); }
+  .gallery{ display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:6px 10px; margin:0 0 18px; }
+  .gallery figure{ margin:0; text-align:center; }
+  .gallery .mascot-stage{ margin:4px 0 2px; }
+  .gallery figcaption code{ font-size:0.85rem; }
 </style>
 </head>
 <body>
@@ -43,42 +48,7 @@
        Everything runs in your browser. Nothing is uploaded. Keep this plain-text version to yourself:
        only the scrambled <code>clues.js</code> goes in the public repo.</p>
 
-    <textarea id="src" spellcheck="false" aria-label="Clue source">{
-  "stops": [
-    {
-      "clue": "I'm sweet and cold, and I carry little pearls at the bottom. What am I?",
-      "hint": "You sip me through a fat straw.",
-      "answers": ["boba", "bubble tea"],
-      "mapsUrl": "https://www.google.com/maps",
-      "mascot": "cup"
-    },
-    {
-      "clue": "A green powder whisked into a latte. I'm bright, grassy, and very photogenic.",
-      "hint": "Rhymes with 'gotcha'.",
-      "answers": ["matcha"],
-      "mapsUrl": "https://www.google.com/maps",
-      "mascot": "matcha"
-    },
-    {
-      "clue": "I'm a purple root that turns desserts lilac.",
-      "hint": "",
-      "answers": ["taro"],
-      "mapsUrl": "https://www.google.com/maps",
-      "mascot": "taro"
-    },
-    {
-      "clue": "Pink and heart-shaped, with seeds on the outside.",
-      "hint": "Often dipped in chocolate.",
-      "answers": ["strawberry"],
-      "mapsUrl": "https://www.google.com/maps",
-      "mascot": "strawberry"
-    }
-  ],
-  "finish": {
-    "title": "You did it!",
-    "text": "That's the whole hunt. Thank you for playing along. Now go enjoy the last surprise."
-  }
-}</textarea>
+    <textarea id="src" spellcheck="false" aria-label="Clue source"></textarea>
 
     <div class="row">
       <button class="btn-solve" id="build" type="button">Build clues.js</button>
@@ -92,20 +62,47 @@
     </div>
 
     <p><b>Notes.</b> <code>mapsUrl</code> is where the Maps button goes after that clue is solved (the location of the <i>next</i> stop; on the last stop it's the final destination).
-       <code>mascot</code> can be <code>cup</code>, <code>matcha</code>, <code>taro</code>, <code>strawberry</code>, <code>milktea</code> or <code>fruit</code>.
+       <code>mascot</code> is one of the names below (leave it out to use this site's default).
        List every spelling you want to accept in <code>answers</code>. Capitals, spaces, accents and punctuation are ignored automatically.</p>
+
+    <h2>Mascots</h2>
+    <div class="gallery" id="gallery"></div>
   </main>
 </div>
 
+<script src="theme.js"></script>
+<script src="mascots.js"></script>
 <script src="huntcrypto.js"></script>
 <script>
 (function () {
-  var SAVE_KEY = "bobaQuestToolSource";
+  var THEME = window.THEME || {};
+  var SAVE_KEY = THEME.toolKey || "bobaQuestToolSource";
+  if (THEME.name) document.title = THEME.name + " clue builder";
   var src = document.getElementById("src");
   var out = document.getElementById("out");
   var msg = document.getElementById("msg");
   var copyBtn = document.getElementById("copy");
   var dlBtn = document.getElementById("download");
+
+  // a starter example, used until you type your own
+  var m = THEME.defaultMascot || "cup";
+  src.value = JSON.stringify({
+    stops: [
+      { clue: "Your first clue goes here.", hint: "An optional nudge (or leave empty).",
+        answers: ["first answer", "another spelling"], mapsUrl: "https://www.google.com/maps", mascot: m },
+      { clue: "Your second clue.", hint: "",
+        answers: ["second answer"], mapsUrl: "https://www.google.com/maps", mascot: m }
+    ],
+    finish: { title: "You did it!", text: "That's the whole hunt. Now go enjoy the last surprise." }
+  }, null, 2);
+
+  // every mascot, with its name
+  var gallery = document.getElementById("gallery");
+  Mascots.kinds.forEach(function (k) {
+    var fig = document.createElement("figure");
+    fig.innerHTML = '<div class="mascot-stage">' + Mascots.html(k) + '</div><figcaption><code>' + k + '</code></figcaption>';
+    gallery.append(fig);
+  });
 
   // keep your work between visits (stays in this browser only)
   try {

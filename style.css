@@ -1,4 +1,5 @@
-/* Boba Quest — styles. Flat file, no build step. */
+/* Scavenger hunt styles. Flat file, no build step.
+   Colors come from the variables below; theme.css overrides them per site. */
 
 :root{
   --cream:      #FFF7EE;
@@ -12,6 +13,23 @@
   --ink-soft:   #7A6355;
   --white:      #FFFFFF;
   --shadow:     rgba(74,52,42,0.18);
+
+  /* what the page uses (theme.css sets these per site) */
+  --bg:             var(--cream);
+  --bg-deep:        var(--cream-deep);
+  --bg-glow:        #F6D9E3;
+  --title:          var(--milk-tea);
+  --primary:        var(--taro-deep);
+  --primary-shadow: #7C5FA6;
+  --accent:         var(--strawberry);
+  --accent-shadow:  #D46A7D;
+  --focus:          var(--taro);
+  --done:           var(--matcha);
+  --dot:            #E7DCCB;
+  --line:           #EADFCF;
+  --line-strong:    #D8C9B4;
+  --success:        #6F8B4C;
+  --particle-opacity: 0.14;
 }
 
 *{ box-sizing:border-box; }
@@ -23,9 +41,9 @@ html,body{
   font-family:'Nunito', system-ui, sans-serif;
   color:var(--ink);
   background:
-    radial-gradient(circle at 15% 20%, var(--cream-deep) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, #F6D9E3 0%, transparent 50%),
-    var(--cream);
+    radial-gradient(circle at 15% 20%, var(--bg-deep) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, var(--bg-glow) 0%, transparent 50%),
+    var(--bg);
   overflow-x:hidden;
 }
 
@@ -41,11 +59,11 @@ html,body{
   position:absolute;
   bottom:-40px;
   border-radius:50%;
-  opacity:0.14;
+  opacity:var(--particle-opacity);
   animation:rise linear infinite;
 }
 @keyframes rise{
-  to{ transform:translateY(-110vh); }
+  to{ transform:translateY(-110vh) rotate(var(--spin, 0deg)); }
 }
 
 .wrap{
@@ -76,7 +94,7 @@ h1{
   font-weight:800;
   font-size:1.9rem;
   margin:0;
-  color:var(--milk-tea);
+  color:var(--title);
   letter-spacing:0.5px;
 }
 .subtitle{
@@ -105,12 +123,12 @@ h1{
   width:12px;
   height:12px;
   border-radius:50%;
-  background:#E7DCCB;
+  background:var(--dot);
   transition:background 0.3s ease, transform 0.3s ease;
 }
-.pearl-dot.done{ background:var(--matcha); }
+.pearl-dot.done{ background:var(--done); }
 .pearl-dot.current{
-  background:var(--strawberry);
+  background:var(--accent);
   animation:bob 1.1s ease-in-out infinite;
 }
 @keyframes bob{
@@ -137,7 +155,7 @@ h1{
   font-family:'Baloo 2', 'Nunito', system-ui, sans-serif;
   font-weight:700;
   font-size:0.9rem;
-  color:var(--taro-deep);
+  color:var(--primary);
   text-align:center;
   margin:0 0 4px;
 }
@@ -166,10 +184,10 @@ h1{
   clip-path:polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
   border-radius:0 0 26px 26px;
 }
-.mascot--matcha .cup-body{ background:var(--matcha); }
-.mascot--taro .cup-body{ background:var(--taro); }
+.mascot--matcha .cup-body{ background:#93AD6F; }
+.mascot--taro .cup-body{ background:#B79FD1; }
 .mascot--strawberry .cup-body{ background:#F9C3CF; }
-.mascot--milktea .cup-body{ background:var(--milk-tea); }
+.mascot--milktea .cup-body{ background:#C08552; }
 
 .mascot--cup .cup-lid{
   position:absolute;
@@ -189,7 +207,7 @@ h1{
   left:58%;
   width:8px;
   height:40px;
-  background:var(--strawberry);
+  background:#F0879A;
   border-radius:4px;
   transform:rotate(8deg);
   z-index:1;
@@ -227,10 +245,230 @@ h1{
   left:58%;
   width:26px;
   height:14px;
-  background:var(--matcha);
+  background:#93AD6F;
   border-radius:0 100% 0 100%;
   transform:rotate(20deg);
 }
+
+/* shared helper: center a shape horizontally */
+.mascot .dough, .mascot .icing, .mascot .hole, .mascot .wrapper, .mascot .frost,
+.mascot .cherry, .mascot .cone, .mascot .scoop, .mascot .cookie-body, .mascot .shell,
+.mascot .filling, .mascot .saucer, .mascot .crab-body{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+/* donut */
+.mascot--donut .dough{ bottom:8px; width:108px; height:100px; border-radius:50%; background:#E3A86B; }
+.mascot--donut .icing{
+  bottom:18px; width:96px; height:84px; background:#F7A1C4;
+  border-radius:52% 48% 46% 54% / 55% 50% 50% 45%;
+}
+.mascot--donut .hole{
+  top:40px; width:26px; height:16px; border-radius:50%;
+  background:#C98A4F; box-shadow:inset 0 4px 0 #A86E3C;
+}
+.mascot--donut .face{ bottom:22px; }
+.mascot--donut .sprinkles i{ position:absolute; width:10px; height:4px; border-radius:2px; z-index:2; }
+.mascot--donut .sprinkles i:nth-child(1){ top:36px; left:26px; background:#FFD166; transform:rotate(30deg); }
+.mascot--donut .sprinkles i:nth-child(2){ top:32px; left:80px; background:#7EC4F2; transform:rotate(-25deg); }
+.mascot--donut .sprinkles i:nth-child(3){ top:54px; left:18px; background:#FFFFFF; transform:rotate(70deg); }
+.mascot--donut .sprinkles i:nth-child(4){ top:56px; left:92px; background:#7CCFB7; transform:rotate(15deg); }
+.mascot--donut .sprinkles i:nth-child(5){ top:74px; left:22px; background:#B79FD1; transform:rotate(-40deg); }
+.mascot--donut .sprinkles i:nth-child(6){ top:76px; left:94px; background:#FFD166; transform:rotate(50deg); }
+.mascot--donut .sprinkles i:nth-child(7){ top:62px; left:56px; background:#7EC4F2; transform:rotate(-8deg); }
+
+/* cupcake */
+.mascot--cupcake .wrapper{
+  bottom:6px; width:84px; height:54px; border-radius:0 0 8px 8px;
+  clip-path:polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+  background:repeating-linear-gradient(90deg, #92CBEA 0 8px, #7BB8DB 8px 14px);
+}
+.mascot--cupcake .frost{ border-radius:18px; }
+.mascot--cupcake .f1{ bottom:52px; width:102px; height:34px; background:#FBD3E2; }
+.mascot--cupcake .f2{ bottom:76px; width:76px; height:30px; background:#F9C0D5; }
+.mascot--cupcake .f3{ bottom:98px; width:44px; height:24px; background:#FBD3E2; }
+.mascot--cupcake .cherry{ top:-4px; width:18px; height:18px; border-radius:50%; background:#E8445A; }
+.mascot--cupcake .face{ bottom:12px; }
+
+/* ice cream cone */
+.mascot--icecream .cone{
+  bottom:0; width:72px; height:68px;
+  clip-path:polygon(0 0, 100% 0, 50% 100%);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 9px, rgba(150,90,40,0.35) 9px 11px),
+    repeating-linear-gradient(-45deg, transparent 0 9px, rgba(150,90,40,0.35) 9px 11px),
+    #E6B06A;
+}
+.mascot--icecream .scoop{
+  bottom:56px; width:92px; height:72px; background:#A8E0CC;
+  border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;
+}
+.mascot--icecream .drips span{
+  position:absolute; bottom:48px; width:18px; height:22px; border-radius:50%; background:#A8E0CC;
+}
+.mascot--icecream .drips span:nth-child(1){ left:26px; }
+.mascot--icecream .drips span:nth-child(2){ left:54px; height:28px; bottom:42px; }
+.mascot--icecream .drips span:nth-child(3){ left:78px; }
+.mascot--icecream .face{ bottom:66px; }
+
+/* chocolate chip cookie */
+.mascot--cookie .cookie-body{
+  bottom:10px; width:108px; height:104px; background:#DDA867;
+  border-radius:50% 48% 52% 47% / 49% 52% 48% 51%;
+  box-shadow:inset -6px -8px 0 rgba(150,90,40,0.18);
+}
+.mascot--cookie .chips i{
+  position:absolute; width:12px; height:10px; background:#5C3A24;
+  border-radius:40% 60% 50% 45%;
+}
+.mascot--cookie .chips i:nth-child(1){ top:34px; left:30px; }
+.mascot--cookie .chips i:nth-child(2){ top:28px; left:70px; }
+.mascot--cookie .chips i:nth-child(3){ top:56px; left:16px; }
+.mascot--cookie .chips i:nth-child(4){ top:58px; left:94px; }
+.mascot--cookie .chips i:nth-child(5){ top:100px; left:38px; }
+.mascot--cookie .chips i:nth-child(6){ top:98px; left:72px; }
+.mascot--cookie .bite{
+  position:absolute; top:12px; right:2px; width:30px; height:30px;
+  border-radius:50%; background:var(--white);
+}
+.mascot--cookie .face{ bottom:40px; }
+
+/* macaron */
+.mascot--macaron .shell{ width:100px; background:#C9B6F0; }
+.mascot--macaron .shell.bottom{
+  bottom:14px; height:40px;
+  border-radius:24px 24px 40px 40px / 16px 16px 30px 30px;
+  box-shadow:inset 0 5px 0 #B49DE6;
+}
+.mascot--macaron .filling{
+  bottom:48px; width:92px; height:14px; border-radius:8px; background:#FFF5E6;
+}
+.mascot--macaron .shell.top{
+  bottom:56px; height:52px;
+  border-radius:50px 50px 20px 20px / 42px 42px 14px 14px;
+  box-shadow:inset 0 -5px 0 #B49DE6;
+}
+.mascot--macaron .face{ bottom:66px; }
+
+/* steam for hot drinks */
+.mascot .steam{
+  position:absolute; top:2px; left:34px; display:flex; gap:10px;
+}
+.mascot .steam span{
+  width:5px; height:20px; border-radius:3px; background:#CFC3B8;
+  opacity:0; animation:steam 2.6s ease-in-out infinite;
+}
+.mascot .steam span:nth-child(2){ animation-delay:0.8s; height:24px; }
+.mascot .steam span:nth-child(3){ animation-delay:1.6s; }
+@keyframes steam{
+  0%{ transform:translateY(8px); opacity:0; }
+  50%{ opacity:0.8; }
+  100%{ transform:translateY(-8px); opacity:0; }
+}
+
+/* latte mug */
+.mascot--latte .mug{
+  position:absolute; bottom:8px; left:14px; width:80px; height:76px;
+  border-radius:8px 8px 28px 28px; background:#A7D8DE;
+}
+.mascot--latte .handle{
+  position:absolute; bottom:28px; left:80px; width:32px; height:36px;
+  border:8px solid #A7D8DE; border-radius:50%;
+}
+.mascot--latte .coffee{
+  position:absolute; bottom:76px; left:14px; width:80px; height:16px;
+  border-radius:50%; background:#C99467;
+  color:#FFF3E3; font-size:11px; line-height:16px; text-align:center;
+}
+.mascot--latte .face{ left:54px; bottom:26px; }
+
+/* espresso cup and saucer */
+.mascot--espresso .steam{ top:20px; left:44px; }
+.mascot--espresso .saucer{ bottom:6px; width:112px; height:18px; border-radius:50%; background:#F7CBB0; }
+.mascot--espresso .cup{
+  position:absolute; bottom:16px; left:24px; width:72px; height:58px;
+  border-radius:6px 6px 32px 32px; background:#F2A07A;
+}
+.mascot--espresso .handle{
+  position:absolute; bottom:32px; left:86px; width:26px; height:28px;
+  border:7px solid #F2A07A; border-radius:50%;
+}
+.mascot--espresso .crema{
+  position:absolute; bottom:67px; left:24px; width:72px; height:14px;
+  border-radius:50%; background:#8A5A3B;
+}
+.mascot--espresso .face{ bottom:24px; }
+
+/* iced coffee (a cup mascot with coffee, cream and ice) */
+.mascot--iced .cup-body{ background:linear-gradient(to bottom, #F6E7D2 0 26%, #B98458 26%); }
+.mascot--iced .straw{ background:#7CCFB7; }
+.mascot--iced .ice span{
+  position:absolute; width:20px; height:18px; border-radius:4px;
+  background:rgba(255,255,255,0.55); z-index:2;
+}
+.mascot--iced .ice span:nth-child(1){ top:46px; left:24px; transform:rotate(12deg); }
+.mascot--iced .ice span:nth-child(2){ top:50px; left:74px; transform:rotate(-10deg); }
+
+/* croissant */
+.mascot--croissant .seg{
+  position:absolute; border-radius:50%;
+  box-shadow:inset -5px 0 0 rgba(160,90,30,0.22);
+}
+.mascot--croissant .s1{ left:2px;  top:72px; width:30px; height:38px; background:#DE9440; transform:rotate(-50deg); }
+.mascot--croissant .s2{ left:16px; top:54px; width:36px; height:54px; background:#EBAA55; transform:rotate(-25deg); }
+.mascot--croissant .s3{ left:37px; top:42px; width:46px; height:68px; background:#F2BE6C; }
+.mascot--croissant .s4{ left:68px; top:54px; width:36px; height:54px; background:#EBAA55; transform:rotate(25deg); }
+.mascot--croissant .s5{ left:88px; top:72px; width:30px; height:38px; background:#DE9440; transform:rotate(50deg); }
+.mascot--croissant .face{ bottom:28px; }
+
+/* coffee bean */
+.mascot--bean .bean-body{
+  position:absolute; left:19px; bottom:10px; width:82px; height:108px;
+  border-radius:50%; background:#8B5A3C; transform:rotate(-12deg);
+}
+.mascot--bean .groove{
+  position:absolute; left:54px; top:16px; width:16px; height:46px;
+  border-left:4px solid #6B4229; border-radius:50%; transform:rotate(-12deg);
+}
+.mascot--bean .face{ bottom:30px; }
+.mascot--bean .eye{ background:#FFF1E0; }
+.mascot--bean .mouth{ border-bottom-color:#FFF1E0; }
+
+/* crab */
+.mascot--crab .crab-body{
+  bottom:20px; width:100px; height:64px; background:#F2735A;
+  border-radius:50% 50% 46% 46% / 60% 60% 40% 40%;
+}
+.mascot--crab .arm{
+  position:absolute; bottom:64px; width:8px; height:34px; border-radius:4px; background:#F2735A;
+}
+.mascot--crab .arm.left{ left:24px; transform:rotate(-28deg); }
+.mascot--crab .arm.right{ right:24px; transform:rotate(28deg); }
+.mascot--crab .claw{
+  position:absolute; top:14px; width:32px; height:32px; border-radius:50%; background:#F2735A;
+}
+.mascot--crab .claw.left{ left:4px; }
+.mascot--crab .claw.right{ right:4px; }
+.mascot--crab .claw::after{
+  content:""; position:absolute; top:-2px; left:50%; width:12px; height:16px;
+  transform:translateX(-50%); background:var(--white);
+  clip-path:polygon(0 0, 100% 0, 50% 100%);
+}
+.mascot--crab .legs{
+  position:absolute; bottom:18px; display:flex; flex-direction:column; gap:5px;
+}
+.mascot--crab .legs.left{ left:0; }
+.mascot--crab .legs.right{ right:0; }
+.mascot--crab .legs i{ display:block; width:24px; height:6px; border-radius:3px; background:#E25E46; }
+.mascot--crab .legs.left i{ transform:rotate(-18deg); }
+.mascot--crab .legs.right i{ transform:rotate(18deg); }
+.mascot--crab .face{ bottom:32px; }
+
+/* background particles: sprinkles and beans */
+.pearl-field span.sprinkle{ border-radius:4px; }
+.pearl-field span.bean{ border-radius:50%; }
 
 /* the face, drawn on top of any mascot */
 .face{
@@ -261,7 +499,7 @@ h1{
   width:12px;
   height:7px;
   border-radius:50%;
-  background:var(--strawberry);
+  background:#F0879A;
   opacity:0.55;
 }
 .mouth{
@@ -295,7 +533,7 @@ h1{
   margin:0 auto 16px;
   background:none;
   border:none;
-  color:var(--taro-deep);
+  color:var(--primary);
   font-family:'Nunito', system-ui, sans-serif;
   font-weight:700;
   font-size:0.88rem;
@@ -307,7 +545,7 @@ h1{
   text-align:center;
   font-size:0.9rem;
   color:var(--ink-soft);
-  background:var(--cream-deep);
+  background:var(--bg-deep);
   border-radius:12px;
   padding:10px 14px;
   margin:-6px 0 16px;
@@ -319,17 +557,17 @@ h1{
 .answer-row input{
   flex:1;
   min-width:0;
-  border:2px solid #EADFCF;
+  border:2px solid var(--line);
   border-radius:14px;
   padding:12px 14px;
   font-family:'Nunito', system-ui, sans-serif;
   font-size:1rem; /* 16px+ stops iOS from zooming on focus */
   color:var(--ink);
-  background:var(--cream);
+  background:var(--bg);
   outline:none;
   transition:border-color 0.2s;
 }
-.answer-row input:focus{ border-color:var(--taro); }
+.answer-row input:focus{ border-color:var(--focus); }
 .answer-row input.shake{ animation:shake 0.35s ease; }
 @keyframes shake{
   0%,100%{ transform:translateX(0); }
@@ -346,20 +584,20 @@ button{
 button:focus-visible,
 a:focus-visible,
 input:focus-visible{
-  outline:3px solid var(--taro-deep);
+  outline:3px solid var(--primary);
   outline-offset:2px;
 }
 
 .btn-solve{
-  background:var(--strawberry);
+  background:var(--accent);
   color:var(--white);
   border-radius:14px;
   padding:0 20px;
   font-size:1rem;
-  box-shadow:0 4px 0 #D46A7D;
+  box-shadow:0 4px 0 var(--accent-shadow);
   transition:transform 0.1s;
 }
-.btn-solve:active{ transform:translateY(3px); box-shadow:0 1px 0 #D46A7D; }
+.btn-solve:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--accent-shadow); }
 .btn-solve:disabled{ opacity:0.6; cursor:default; }
 
 .feedback{
@@ -375,7 +613,7 @@ input:focus-visible{
 .reveal-block{ text-align:center; margin-top:6px; }
 .success-msg{
   font-family:'Baloo 2', 'Nunito', system-ui, sans-serif;
-  color:#6F8B4C;
+  color:var(--success);
   font-size:1.1rem;
   margin:6px 0 16px;
 }
@@ -386,7 +624,7 @@ input:focus-visible{
   justify-content:center;
   gap:8px;
   width:100%;
-  background:var(--taro-deep);
+  background:var(--primary);
   color:var(--white);
   border-radius:16px;
   padding:13px 22px;
@@ -394,10 +632,10 @@ input:focus-visible{
   font-weight:700;
   font-size:1.05rem;
   text-decoration:none;
-  box-shadow:0 4px 0 #7C5FA6;
+  box-shadow:0 4px 0 var(--primary-shadow);
   transition:transform 0.1s;
 }
-.btn-maps:active{ transform:translateY(3px); box-shadow:0 1px 0 #7C5FA6; }
+.btn-maps:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--primary-shadow); }
 
 .btn-arrived{
   display:block;
@@ -405,19 +643,19 @@ input:focus-visible{
   margin-top:12px;
   background:transparent;
   color:var(--ink-soft);
-  border:2px dashed #D8C9B4;
+  border:2px dashed var(--line-strong);
   border-radius:16px;
   padding:11px 20px;
   font-size:0.95rem;
 }
-.btn-arrived:hover{ border-color:var(--taro); color:var(--taro-deep); }
+.btn-arrived:hover{ border-color:var(--focus); color:var(--primary); }
 
 /* ---------- finish screen ---------- */
 .complete-emojis{ text-align:center; font-size:2.2rem; margin-bottom:6px; }
 .complete-title{
   font-family:'Baloo 2', 'Nunito', system-ui, sans-serif;
   text-align:center;
-  color:var(--milk-tea);
+  color:var(--title);
   font-size:1.6rem;
   margin:0 0 8px;
 }
