@@ -9,7 +9,9 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies.
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The page |
+| `index.html` | The Christmas landing page (no spoilers) |
+| `landing.css`, `landing.js` | Landing page look, and the present that opens |
+| `hunt.html` | The scavenger hunt itself |
 | `theme.css` | This site's colors |
 | `theme.js` | This site's name, default mascot, messages and background shapes |
 | `style.css` | Shared look and feel, mascot shapes |
